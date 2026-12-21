@@ -1,0 +1,26 @@
+name: Build PKG
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build with OpenOrbis toolchain
+        uses: OpenOrbis/toolchain-action@main
+        with:
+          version: v0.5.4
+          command: make
+
+      - name: Upload PKG artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cheat-manager-pkg
+          path: "*.pkg"
+          if-no-files-found: error
