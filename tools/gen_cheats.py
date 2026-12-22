@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates src/cheats.h from the JSON files in cheats/."""
+"""Generates src/cheats.h from the cheat files in cheats/ (json or mc4)."""
 import os
 import sys
 
@@ -7,12 +7,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHEATS_DIR = os.path.join(ROOT, "cheats")
 OUT = os.path.join(ROOT, "src", "cheats.h")
 
+# (title, subtitle, filename, format)
 PACKS = [
-    ("RED DEAD REDEMPTION 1", "CUSA36843 - UPDATE 1.03", "CUSA36843_01.03.json"),
-    ("RED DEAD REDEMPTION 2", "CUSA03041 - UPDATE 1.29 (US)", "CUSA03041_01.29.json"),
-    ("RED DEAD REDEMPTION 2", "CUSA03041 - UPDATE 1.32 (US)", "CUSA03041_01.32.json"),
-    ("RED DEAD REDEMPTION 2", "CUSA08519 - UPDATE 1.29 (EU)", "CUSA08519_01.29.json"),
+    ("RED DEAD REDEMPTION 1", "CUSA36843 - UPDATE 1.04", "CUSA36843_01.04.mc4", "mc4"),
+    ("RED DEAD REDEMPTION 2", "CUSA03041 - UPDATE 1.29 (US)", "CUSA03041_01.29.json", "json"),
+    ("RED DEAD REDEMPTION 2", "CUSA03041 - UPDATE 1.32 (US)", "CUSA03041_01.32.json", "json"),
 ]
+
+DELIM = "CHEAT"
+
 
 def main():
     out = []
@@ -22,21 +25,23 @@ def main():
     out.append("    const char *title;\n")
     out.append("    const char *subtitle;\n")
     out.append("    const char *filename;\n")
-    out.append("    const char *json;\n")
+    out.append("    const char *format;\n")
+    out.append("    const char *content;\n")
     out.append("};\n\n")
     out.append("static const CheatPack kCheatPacks[] = {\n")
-    for title, subtitle, filename in PACKS:
+    for title, subtitle, filename, fmt in PACKS:
         path = os.path.join(CHEATS_DIR, filename)
         with open(path, "r", encoding="utf-8") as f:
             data = f.read()
-        if ')JSON"' in data:
-            print("ERROR: JSON delimiter collision in " + filename, file=sys.stderr)
+        if (")" + DELIM + '"') in data:
+            print("ERROR: raw string delimiter collision in " + filename, file=sys.stderr)
             return 1
         out.append("    {\n")
         out.append('        "%s",\n' % title)
         out.append('        "%s",\n' % subtitle)
         out.append('        "%s",\n' % filename)
-        out.append('        R"JSON(%s)JSON"\n' % data)
+        out.append('        "%s",\n' % fmt)
+        out.append('        R"%s(%s)%s"\n' % (DELIM, data, DELIM))
         out.append("    },\n")
     out.append("};\n\n")
     out.append("static const int kCheatPackCount = (int)(sizeof(kCheatPacks) / sizeof(kCheatPacks[0]));\n")
@@ -44,6 +49,7 @@ def main():
         f.write("".join(out))
     print("Wrote %s (%d packs)" % (OUT, len(PACKS)))
     return 0
+
 
 if __name__ == "__main__":
     sys.exit(main())

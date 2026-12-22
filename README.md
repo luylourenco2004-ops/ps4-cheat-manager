@@ -1,8 +1,8 @@
 # Cheat Manager (PS4 / GoldHEN)
 
 Homebrew PKG para PS4 que instala pacotes de cheat prontos do
-[GoldHEN Cheat Repository](https://github.com/GoldHEN/GoldHEN_Cheat_Repository) na pasta
-`/data/GoldHEN/cheats/json/`.
+[GoldHEN Cheat Repository](https://github.com/GoldHEN/GoldHEN_Cheat_Repository) nas pastas
+`/data/GoldHEN/cheats/json/` (formato JSON) e `/data/GoldHEN/cheats/mc4/` (formato MC4).
 
 O app **não** aplica cheat em tempo de execução (isso é feito pelo próprio GoldHEN).
 Ele só deixa os arquivos no lugar certo, com um menu simples:
@@ -17,15 +17,18 @@ Cheat Menu do GoldHEN.
 
 ## Pacotes incluídos (v1.00)
 
-| Jogo | CUSA | Update |
-|------|------|--------|
-| Red Dead Redemption | CUSA36843 | 01.03 |
-| Red Dead Redemption 2 | CUSA03041 | 01.29 (US) |
-| Red Dead Redemption 2 | CUSA03041 | 01.32 (US) |
-| Red Dead Redemption 2 | CUSA08519 | 01.29 (EU) |
+| Jogo | CUSA | Update | Formato |
+|------|------|--------|---------|
+| Red Dead Redemption | CUSA36843 | 01.04 | mc4 |
+| Red Dead Redemption 2 | CUSA03041 | 01.29 (US) | json |
+| Red Dead Redemption 2 | CUSA03041 | 01.32 (US) | json |
 
-Créditos dos cheats: **LMN** (RDR2) e **Masster_s9** (RDR1), via GoldHEN Cheat Repository
-(GPL-3.0). Use somente offline / story mode. Cheat em modo online = ban.
+O jogo precisa estar **exatamente** na versão (update) da tabela: o GoldHEN casa o arquivo
+pelo CUSA + versão do `param.sfo`. RDR2 1.00 (versão de disco, sem update) **não tem cheats**
+no repositório — atualize o jogo para 1.29 ou 1.32 para usar os pacotes de RDR2.
+
+Créditos dos cheats: **LMN** e **Masster_s9** (RDR1) e comunidade **PS4Trainer** (MC4), via
+GoldHEN Cheat Repository (GPL-3.0). Use somente offline / story mode. Cheat em modo online = ban.
 
 ## Como compilar (GitHub Actions)
 
@@ -49,9 +52,9 @@ O build é feito na nuvem, sem precisar instalar toolchain no PC:
 ```
 src/main.cpp          menu, input e instalação dos cheats
 src/graphics.*        framebuffer 2D via SceVideoOut (base: sample graphics do OpenOrbis)
-src/cheats.h          JSONs embutidos (gerado por tools/gen_cheats.py)
+src/cheats.h          cheats embutidos (gerado por tools/gen_cheats.py)
 src/font8x8_basic.h   fonte bitmap 8x8 (Daniel Hepper, domínio público)
-cheats/*.json         cópia dos cheats usados para gerar src/cheats.h
+cheats/*.json|*.mc4   cópia dos cheats usados para gerar src/cheats.h
 sce_sys/              icon0.png, right.sprx e param.sfo (gerado no build)
 tools/                gerador do header de cheats e do ícone
 ```

@@ -5,69 +5,24 @@ struct CheatPack {
     const char *title;
     const char *subtitle;
     const char *filename;
-    const char *json;
+    const char *format;
+    const char *content;
 };
 
 static const CheatPack kCheatPacks[] = {
     {
         "RED DEAD REDEMPTION 1",
-        "CUSA36843 - UPDATE 1.03",
-        "CUSA36843_01.03.json",
-        R"JSON({
-  "name": "Red Dead Redemption",
-  "id": "CUSA36843",
-  "version": "01.03",
-  "process": "eboot.bin",
-  "mods": [
-    {
-      "name": "GodMode",
-      "type": "checkbox",
-      "memory": [
-        {
-          "offset": "F47C79",
-          "on": "9090909090",
-          "off": "C5FA114320"
-        },
-        {
-          "offset": "96DB8A",
-          "on": "9090909090909090",
-          "off": "C5FA118BB8090000"
-        }
-      ]
-    },
-    {
-      "name": "Infinite selling works 2x",
-      "type": "checkbox",
-      "memory": [
-        {
-          "offset": "467B60",
-          "on": "90909090909090",
-          "off": "418986C8000000"
-        }
-      ]
-    },
-    {
-      "name": "Free Fack",
-      "type": "checkbox",
-      "memory": [
-        {
-          "offset": "C33EF3",
-          "on": "909090",
-          "off": "448933"
-        }
-      ]
-    }
-  ],
-  "credits": [
-    "Masster_s9"
-  ]
-})JSON"
+        "CUSA36843 - UPDATE 1.04",
+        "CUSA36843_01.04.mc4",
+        "mc4",
+        R"CHEAT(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)CHEAT"
     },
     {
         "RED DEAD REDEMPTION 2",
         "CUSA03041 - UPDATE 1.29 (US)",
         "CUSA03041_01.29.json",
-        R"JSON({
+        "json",
+        R"CHEAT({
   "name": "Red Dead Redemption 2",
   "id": "CUSA03041",
   "version": "01.29",
@@ -272,13 +227,14 @@ static const CheatPack kCheatPacks[] = {
   "credits": [
     "LMN"
   ]
-})JSON"
+})CHEAT"
     },
     {
         "RED DEAD REDEMPTION 2",
         "CUSA03041 - UPDATE 1.32 (US)",
         "CUSA03041_01.32.json",
-        R"JSON({
+        "json",
+        R"CHEAT({
   "name": "Red Dead Redemption II",
   "id": "CUSA03041",
   "version": "01.32",
@@ -461,216 +417,7 @@ static const CheatPack kCheatPacks[] = {
   "credits": [
     "LMN"
   ]
-})JSON"
-    },
-    {
-        "RED DEAD REDEMPTION 2",
-        "CUSA08519 - UPDATE 1.29 (EU)",
-        "CUSA08519_01.29.json",
-        R"JSON({
-  "name": "Red Dead Redemption 2",
-  "id": "CUSA08519",
-  "version": "01.29",
-  "process": "eboot.bin",
-  "master": {
-    "challenged": "yes",
-    "memory": [
-      {
-        "offset": "739B887",
-        "on": "48C74218000000004C8B5210B904040000E9D1620EF9"
-      },
-      {
-        "offset": "481B65",
-        "on": "E91D9DF10690909090"
-      }
-    ]
-  },
-  "mods": [
-    {
-      "name": "God Mode Player/Horse",
-      "type": "checkbox",
-      "memory": [
-        {
-          "offset": "739B887",
-          "on": "48C7421811100000",
-          "off": "48C7421800000000"
-        }
-      ]
-    },
-    {
-      "name": "Infinite Dead Eye",
-      "type": "checkbox",
-      "memory": [
-        {
-          "offset": "144E525",
-          "on": "909090",
-          "off": "FF5048"
-        }
-      ]
-    },
-    {
-      "name": "Infinite Stamina (horse/player)",
-      "type": "checkbox",
-      "memory": [
-        {
-          "offset": "100F487",
-          "on": "909090",
-          "off": "FF5048"
-        }
-      ]
-    },
-    {
-      "name": "Never Wanted / Zero Bounty",
-      "type": "checkbox",
-      "memory": [
-        {
-          "offset": "9B2116",
-          "on": "833D371CD90605",
-          "off": "833D371CD90600"
-        },
-        {
-          "offset": "739B836",
-          "on": "C783EC3D000000000000E95FED60F9",
-          "off": "000000000000000000000000000000"
-        },
-        {
-          "offset": "9AA59E",
-          "on": "E993129F0690",
-          "off": "8983EC3D0000"
-        }
-      ]
-    },
-    {
-      "name": "Honor always Maxed",
-      "type": "checkbox",
-      "memory": [
-        {
-          "offset": "739B898",
-          "on": "5048B8409D465F0200000066C700400158E9C0620EF990",
-          "off": "E9D1620EF9000000000000000000000000000000000000"
-        }
-      ]
-    },
-    {
-      "name": "MAX Honor(set honor to max one time, do an honor related task to see the difference)",
-      "type": "checkbox",
-      "memory": [
-        {
-          "section": "-112",
-          "offset": "25F469D40",
-          "on": "4001",
-          "off": ""
-        }
-      ]
-    },
-    {
-      "name": "Infinite items and consumables(disable during unique mission items like bounty posters...)",
-      "type": "checkbox",
-      "memory": [
-        {
-          "offset": "C8C303",
-          "on": "49894618",
-          "off": "4D897E18"
-        }
-      ]
-    },
-    {
-      "name": "add 30 pelts(enable ater skinning pelt disable after puting on horse!)",
-      "type": "checkbox",
-      "memory": [
-        {
-          "offset": "C8C2FF",
-          "on": "4983C71F",
-          "off": "4C0F44FB"
-        }
-      ]
-    },
-    {
-      "name": "Weapons always clean",
-      "type": "checkbox",
-      "memory": [
-        {
-          "offset": "739B874",
-          "on": "C5F857C0C5FA1180D0000000E9BCA686FB",
-          "off": "0000000000000000000000000000000000"
-        },
-        {
-          "offset": "2C05F39",
-          "on": "E936597904909090",
-          "off": "C5FA1180D0000000"
-        }
-      ]
-    },
-    {
-      "name": "No Reload",
-      "type": "checkbox",
-      "memory": [
-        {
-          "offset": "2C11E3B",
-          "on": "9090909090",
-          "off": "E88065F9FF"
-        }
-      ]
-    },
-    {
-      "name": "Fast Shooting (no bullet loading , skips the animation of loading bullets)",
-      "type": "checkbox",
-      "memory": [
-        {
-          "offset": "48D52CD",
-          "on": "9090909090909090",
-          "off": "41808D3B06000010"
-        }
-      ]
-    },
-    {
-      "name": "MAX and infinite for all ammo types (like the in game cheat)",
-      "type": "checkbox",
-      "memory": [
-        {
-          "offset": "739B847",
-          "on": "C7871802000090E90000328F18020000E9FF648EF9",
-          "off": "000000000000000000000000000000000000000000"
-        },
-        {
-          "offset": "C81D55",
-          "on": "E9ED9A710690",
-          "off": "328F18020000"
-        }
-      ]
-    },
-    {
-      "name": "infinite ammo ,throwables ,arrows ,no reload ,weapons stay clean",
-      "type": "checkbox",
-      "memory": [
-        {
-          "offset": "2B95803",
-          "on": "9090909090",
-          "off": "E878C50700"
-        },
-        {
-          "offset": "C80A4C",
-          "on": "9090909090",
-          "off": "E8AF460000"
-        }
-      ]
-    },
-    {
-      "name": "freeze all(ammo,throwables,money,items,trapper and pearson stock)disable during unique mission items like bounty posters...",
-      "type": "checkbox",
-      "memory": [
-        {
-          "offset": "C8637F",
-          "on": "9090909090",
-          "off": "E8CC0A0000"
-        }
-      ]
-    }
-  ],
-  "credits": [
-    "LMN"
-  ]
-})JSON"
+})CHEAT"
     },
 };
 

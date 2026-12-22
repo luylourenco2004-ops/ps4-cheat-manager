@@ -1,8 +1,9 @@
 // Cheat Manager - PS4 homebrew cheat installer for GoldHEN
 // Builds with the OpenOrbis PS4 Toolchain.
 //
-// Installs ready-made GoldHEN cheat JSON files into /data/GoldHEN/cheats/json.
-// The cheats themselves are enabled in-game by holding Share (GoldHEN Cheat Menu).
+// Installs ready-made GoldHEN cheat files (json/mc4) into
+// /data/GoldHEN/cheats/<formato>. The cheats themselves are enabled in-game
+// by holding Share (GoldHEN Cheat Menu).
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -25,11 +26,11 @@
 
 // GoldHEN looks for cheats in /data/GoldHEN/cheats/<format>/.
 // Some setups expose the same location as /user/data/GoldHEN/cheats/.
-static const char *kCheatDirs[] = {
-    "/data/GoldHEN/cheats/json",
-    "/user/data/GoldHEN/cheats/json",
+static const char *kCheatBases[] = {
+    "/data/GoldHEN/cheats",
+    "/user/data/GoldHEN/cheats",
 };
-static const int kCheatDirCount = (int)(sizeof(kCheatDirs) / sizeof(kCheatDirs[0]));
+static const int kCheatBaseCount = (int)(sizeof(kCheatBases) / sizeof(kCheatBases[0]));
 
 static const Color kBg        = {14, 17, 28};
 static const Color kPanel     = {24, 29, 46};
@@ -124,13 +125,24 @@ static bool ensureDir(const char *path)
     return true;
 }
 
+static void cheatPath(char *out, size_t outSize, const char *base, const CheatPack &pack)
+{
+    snprintf(out, outSize, "%s/%s/%s", base, pack.format, pack.filename);
+}
+
+static void cheatDir(char *out, size_t outSize, const char *base, const CheatPack &pack)
+{
+    snprintf(out, outSize, "%s/%s", base, pack.format);
+}
+
 static bool packInstalled(int index)
 {
     char path[256];
+    const CheatPack &pack = kCheatPacks[index];
 
-    for (int i = 0; i < kCheatDirCount; i++)
+    for (int i = 0; i < kCheatBaseCount; i++)
     {
-        snprintf(path, sizeof(path), "%s/%s", kCheatDirs[i], kCheatPacks[index].filename);
+        cheatPath(path, sizeof(path), kCheatBases[i], pack);
         if (fileExists(path))
             return true;
     }
@@ -141,19 +153,22 @@ static bool packInstalled(int index)
 static bool installPack(int index, char *msg, size_t msgSize)
 {
     const CheatPack &pack = kCheatPacks[index];
-    size_t jsonLen = strlen(pack.json);
+    size_t contentLen = strlen(pack.content);
     int lastErrno = 0;
 
-    for (int i = 0; i < kCheatDirCount; i++)
+    for (int i = 0; i < kCheatBaseCount; i++)
     {
-        if (!ensureDir(kCheatDirs[i]))
+        char dir[256];
+        cheatDir(dir, sizeof(dir), kCheatBases[i], pack);
+
+        if (!ensureDir(dir))
         {
             lastErrno = errno;
             continue;
         }
 
         char path[256];
-        snprintf(path, sizeof(path), "%s/%s", kCheatDirs[i], pack.filename);
+        cheatPath(path, sizeof(path), kCheatBases[i], pack);
 
         FILE *f = fopen(path, "wb");
         if (!f)
@@ -162,10 +177,10 @@ static bool installPack(int index, char *msg, size_t msgSize)
             continue;
         }
 
-        size_t written = fwrite(pack.json, 1, jsonLen, f);
+        size_t written = fwrite(pack.content, 1, contentLen, f);
         int closeRc = fclose(f);
 
-        if (written != jsonLen || closeRc != 0)
+        if (written != contentLen || closeRc != 0)
         {
             lastErrno = errno;
             unlink(path);
@@ -186,9 +201,9 @@ static bool removePack(int index, char *msg, size_t msgSize)
     bool removed = false;
     char path[256];
 
-    for (int i = 0; i < kCheatDirCount; i++)
+    for (int i = 0; i < kCheatBaseCount; i++)
     {
-        snprintf(path, sizeof(path), "%s/%s", kCheatDirs[i], pack.filename);
+        cheatPath(path, sizeof(path), kCheatBases[i], pack);
         if (fileExists(path))
         {
             if (unlink(path) == 0)
@@ -285,8 +300,8 @@ static void drawMenu(Scene2D *scene, int selected, const char *statusMsg, bool i
     scene->FillRectangle(100, 860, 1720, 2, kPanelSel);
     drawText(scene, 104, 884, "SETAS: NAVEGAR   X: INSTALAR   QUADRADO: REMOVER   OPTIONS: SAIR", 2, kText);
     drawText(scene, 104, 924, "USE SOMENTE OFFLINE (STORY MODE). CHEATS ONLINE = BAN.", 2, kWarn);
-    drawText(scene, 104, 964, "DESTINO: /data/GoldHEN/cheats/json", 2, kMuted);
-    drawText(scene, 104, 1004, "CHEATS: GOLDHEN CHEAT REPOSITORY (LMN / MASSTER_S9)", 2, kMuted);
+    drawText(scene, 104, 964, "DESTINO: /data/GoldHEN/cheats/JSON OU /MC4", 2, kMuted);
+    drawText(scene, 104, 1004, "CHEATS: GOLDHEN CHEAT REPOSITORY / PS4TRAINER", 2, kMuted);
 }
 
 // ---------------------------------------------------------------------------
