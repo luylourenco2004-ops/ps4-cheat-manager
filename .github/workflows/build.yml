@@ -49,6 +49,9 @@ jobs:
           ls -l "$lib"
 
       - name: Build with OpenOrbis toolchain
+        env:
+          # PkgTool.Core e um .NET antigo que nao reconhece o ICU 74 do Ubuntu 24.04.
+          DOTNET_SYSTEM_GLOBALIZATION_INVARIANT: "1"
         run: make 2>&1 | tee build.log
 
       - name: Upload PKG artifact
