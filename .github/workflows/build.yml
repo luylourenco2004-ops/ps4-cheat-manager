@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   issues: write
 
 jobs:
@@ -60,6 +60,15 @@ jobs:
           name: cheat-manager-pkg
           path: "*.pkg"
           if-no-files-found: error
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v1.00 >/dev/null 2>&1 || \
+            gh release create v1.00 --title "Cheat Manager v1.00" \
+              --notes "PKG homebrew para instalar cheats do GoldHEN. RDR1 CUSA36843 1.04 (mc4), RDR2 CUSA03041 1.29/1.32 (json). Use somente offline/story mode."
+          gh release upload v1.00 *.pkg --clobber
 
       # Se o build falhar, abre uma issue com o final do log para facilitar o diagnostico.
       - name: Build log on failure

@@ -55,6 +55,7 @@ src/graphics.*        framebuffer 2D via SceVideoOut (base: sample graphics do O
 src/cheats.h          cheats embutidos (gerado por tools/gen_cheats.py)
 src/font8x8_basic.h   fonte bitmap 8x8 (Daniel Hepper, domínio público)
 cheats/*.json|*.mc4   cópia dos cheats usados para gerar src/cheats.h
+sce_module/           libc.prx e libSceFios2.prx (módulos obrigatórios do OpenOrbis)
 sce_sys/              icon0.png, right.sprx e param.sfo (gerado no build)
 tools/                gerador do header de cheats e do ícone
 ```
@@ -67,4 +68,4 @@ Para atualizar os cheats: troque/adicione arquivos em `cheats/`, ajuste a lista 
 - OpenOrbis PS4 Toolchain
 - GoldHEN / GoldHEN Cheat Repository e autores dos cheats
 - Daniel Hepper (font8x8, domínio público)
-- `sce_sys/about/right.sprx` obtido do projeto Apollo Save Tool
+- `sce_sys/about/right.sprx` e `sce_module/*.prx` obtidos dos samples do OpenOrbis PS4 Toolchain
