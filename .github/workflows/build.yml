@@ -57,7 +57,7 @@ jobs:
       - name: Upload PKG artifact
         uses: actions/upload-artifact@v4
         with:
-          name: cheat-manager-pkg
+          name: ps4-manager-pkg
           path: "*.pkg"
           if-no-files-found: error
 
@@ -65,10 +65,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view v1.00 >/dev/null 2>&1 || \
-            gh release create v1.00 --title "Cheat Manager v1.00" \
-              --notes "PKG homebrew para instalar cheats do GoldHEN. RDR1 CUSA36843 1.04 (mc4), RDR2 CUSA03041 1.29/1.32 (json). Use somente offline/story mode."
-          gh release upload v1.00 *.pkg --clobber
+          gh release view v2.00 >/dev/null 2>&1 || \
+            gh release create v2.00 --title "PS4 Manager v2.00" \
+              --notes "PS4 Manager v2.00 (BREW00420): cheats GoldHEN (RDR1 1.04 mc4, RDR2 1.29/1.32 json), gerenciador de arquivos (copiar/mover/renomear/apagar/nova pasta), instalador de PKG, FTP do GoldHEN + servidor web de upload na porta 8080, extras (info, relogio, teste de controle, DVD, cores, notificacao, cara ou coroa). Cheats somente offline/story mode."
+          gh release upload v2.00 *.pkg --clobber
 
       # Se o build falhar, abre uma issue com o final do log para facilitar o diagnostico.
       - name: Build log on failure

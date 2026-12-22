@@ -202,3 +202,68 @@ void Scene2D::FillRectangle(int x, int y, int w, int h, Color color)
             row[xPos] = encodedColor;
     }
 }
+
+void Scene2D::DrawLine(int x0, int y0, int x1, int y1, Color color)
+{
+    int dx = x1 - x0;
+    int dy = y1 - y0;
+    if (dx < 0) dx = -dx;
+    if (dy < 0) dy = -dy;
+    int sx = x0 < x1 ? 1 : -1;
+    int sy = y0 < y1 ? 1 : -1;
+    int err = dx - dy;
+
+    for (;;)
+    {
+        FillRectangle(x0, y0, 1, 1, color);
+        if (x0 == x1 && y0 == y1)
+            break;
+        int e2 = 2 * err;
+        if (e2 > -dy)
+        {
+            err -= dy;
+            x0 += sx;
+        }
+        if (e2 < dx)
+        {
+            err += dx;
+            y0 += sy;
+        }
+    }
+}
+
+void Scene2D::DrawCircle(int cx, int cy, int r, int thickness, Color color)
+{
+    if (r <= 0)
+        return;
+    if (thickness < 1)
+        thickness = 1;
+
+    int x = r;
+    int y = 0;
+    int err = 1 - r;
+    int half = thickness / 2;
+
+    while (x >= y)
+    {
+        FillRectangle(cx + x - half, cy + y - half, thickness, thickness, color);
+        FillRectangle(cx + y - half, cy + x - half, thickness, thickness, color);
+        FillRectangle(cx - x - half, cy + y - half, thickness, thickness, color);
+        FillRectangle(cx - y - half, cy + x - half, thickness, thickness, color);
+        FillRectangle(cx + x - half, cy - y - half, thickness, thickness, color);
+        FillRectangle(cx + y - half, cy - x - half, thickness, thickness, color);
+        FillRectangle(cx - x - half, cy - y - half, thickness, thickness, color);
+        FillRectangle(cx - y - half, cy - x - half, thickness, thickness, color);
+
+        y++;
+        if (err < 0)
+        {
+            err += 2 * y + 1;
+        }
+        else
+        {
+            x--;
+            err += 2 * (y - x) + 1;
+        }
+    }
+}

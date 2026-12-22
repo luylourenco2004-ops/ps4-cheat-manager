@@ -61,6 +61,8 @@ public:
     void DrawRectangle(int x, int y, int w, int h, Color color);
     // Same as DrawRectangle but clips to the screen and encodes the color once.
     void FillRectangle(int x, int y, int w, int h, Color color);
+    void DrawLine(int x0, int y0, int x1, int y1, Color color);
+    void DrawCircle(int cx, int cy, int r, int thickness, Color color);
 };
 
 #endif

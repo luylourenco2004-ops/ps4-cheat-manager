@@ -1,11 +1,11 @@
 # Package metadata.
-TITLE       := Cheat Manager
-VERSION     := 1.00
+TITLE       := PS4 Manager
+VERSION     := 2.00
 TITLE_ID    := BREW00420
 CONTENT_ID  := IV0000-BREW00420_00-CHEATMANAGER0000
 
 # Libraries linked into the ELF.
-LIBS        := -lc -lkernel -lc++ -lSceVideoOut -lScePad -lSceUserService
+LIBS        := -lc -lkernel -lc++ -lSceVideoOut -lScePad -lSceUserService -lSceNetCtl -lSceAppInstUtil -lSceRtc -lm
 
 # Additional compile flags.
 EXTRAFLAGS  :=

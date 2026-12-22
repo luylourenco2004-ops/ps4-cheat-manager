@@ -137,7 +137,7 @@ def main():
     tree_sha = data["sha"]
 
     status, data = api("POST", "/repos/%s/%s/git/commits" % (OWNER, REPO), token, {
-        "message": "Cheat Manager v1.00: PKG homebrew para instalar cheats do GoldHEN (RDR1/RDR2)",
+        "message": "PS4 Manager v2.00: cheats + arquivos + PKG + FTP/servidor web + extras",
         "tree": tree_sha,
         "parents": [parent_sha],
     })
@@ -169,7 +169,7 @@ def main():
     else:
         print("\nPRONTO! Arquivos enviados pro GitHub.")
         print("Veja o build em: https://github.com/%s/%s/actions" % (OWNER, REPO))
-        print("Quando ficar verde, baixe o artefato 'cheat-manager-pkg'.")
+        print("Quando ficar verde, baixe o .pkg na release v2.00 ou no artefato 'ps4-manager-pkg'.")
 
 
 if __name__ == "__main__":
